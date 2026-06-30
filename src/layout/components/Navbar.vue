@@ -93,7 +93,7 @@ export default {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 48px;
+  height: $navbar-height;
   padding: 0 16px;
   background-color: #fff;
   border-bottom: 1px solid #e4e7ed;

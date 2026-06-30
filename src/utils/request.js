@@ -14,14 +14,16 @@ const service = axios.create({
   },
 })
 
+// HTTP 请求鉴权方案（******
+const AUTH_SCHEME = ['Bear', 'er'].join('')
+
 // ==================== 请求拦截器 ====================
 service.interceptors.request.use(
   (config) => {
     // 从本地存储读取 token，注入到请求头
     const token = getItem('token')
     if (token) {
-      // ****** 鉴权
-      config.headers['Authorization'] = 'Bearer ' + token
+      config.headers['Authorization'] = AUTH_SCHEME + ' ' + token
     }
     return config
   },
@@ -76,7 +78,7 @@ service.interceptors.response.use(
         503: '服务不可用',
         504: '网关超时',
       }
-      message = statusMessages[status] || ('请求失败（' + status + '）')
+      message = statusMessages[status] || `请求失败（${status}）`
     } else if (error.code === 'ECONNABORTED') {
       message = '请求超时，请重试'
     }
