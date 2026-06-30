@@ -1,0 +1,40 @@
+[package]
+name = "tauri-vue2-starter"
+version = "0.1.0"
+description = "Tauri 2.x + Vue 2 桌面应用基础框架"
+authors = ["qijishijie32"]
+edition = "2021"
+rust-version = "1.77.2"
+
+# 声明 lib 和 bin 目标
+[lib]
+name = "tauri_vue_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "tauri-vue2-starter"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+# Tauri 核心
+tauri = { version = "2", features = ["protocol-asset"] }
+# 序列化
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Tauri 插件
+tauri-plugin-shell = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
+tauri-plugin-notification = "2"
+tauri-plugin-os = "2"
+
+[profile.release]
+# 优化二进制体积与速度
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

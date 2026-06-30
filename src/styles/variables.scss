@@ -1,0 +1,46 @@
+// ==================== SCSS 全局变量 ====================
+// 此文件通过 vite.config.js 的 additionalData 注入到所有 .scss 文件
+// 因此可在任意组件的 <style lang="scss"> 中直接使用这些变量
+
+// 主题色
+$primary-color: #409eff;
+$success-color: #67c23a;
+$warning-color: #e6a23c;
+$danger-color: #f56c6c;
+$info-color: #909399;
+
+// 文字颜色
+$text-primary: #303133;
+$text-regular: #606266;
+$text-secondary: #909399;
+$text-placeholder: #c0c4cc;
+
+// 边框颜色
+$border-base: #dcdfe6;
+$border-light: #e4e7ed;
+$border-lighter: #ebeef5;
+
+// 背景色
+$bg-page: #f0f2f5;
+$bg-white: #ffffff;
+
+// 自定义标题栏高度（无边框窗口）
+$titlebar-height: 36px;
+
+// 侧边栏宽度
+$sidebar-width: 220px;
+$sidebar-collapsed-width: 64px;
+
+// 顶部导航栏高度
+$navbar-height: 48px;
+
+// 内容区内边距
+$content-padding: 16px;
+
+// 圆角
+$border-radius-base: 4px;
+$border-radius-small: 2px;
+
+// 过渡动画
+$transition-base: all 0.2s ease-in-out;
+$transition-fade: opacity 0.3s ease;
