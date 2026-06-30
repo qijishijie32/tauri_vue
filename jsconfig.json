@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"]
+    },
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "jsx": "preserve",
+    "target": "ESNext"
+  },
+  "include": ["src/**/*", "vite.config.js", "index.html"],
+  "exclude": ["node_modules", "dist", "src-tauri"]
+}
